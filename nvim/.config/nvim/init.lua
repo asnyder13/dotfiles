@@ -41,6 +41,23 @@ vim.api.nvim_create_autocmd('PackChanged', {
 		end
 	end
 })
+vim.api.nvim_create_user_command('PackUpdate',
+	function() vim.pack.update() end,
+	{ desc = 'Run vim.pack.update' }
+)
+vim.api.nvim_create_user_command('PackPurge',
+	function()
+		vim.pack.del(
+			vim.iter(vim.pack.get())
+			---@diagnostic disable-next-line: undefined-field, missing-return-value
+			:filter(function(x) return not x.active end)
+			---@diagnostic disable-next-line: undefined-field, missing-return-value
+			:map(function(x) return x.spec.name end)
+			:totable()
+		)
+	end,
+	{ desc = 'Delete packages that are not currently active' }
+)
 
 local gh = function(path) return 'https://github.com/' .. path end
 local cb = function(path) return 'https://codeberg.org/' .. path end

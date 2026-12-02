@@ -72,10 +72,10 @@ local on_attach = function(client, bufnr)
 		vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
 	end
 
-	map('', '<leader>td', function()
+	map('n', '<leader>td', function()
 		vim.diagnostic.enable(not vim.diagnostic.is_enabled())
 	end, o('toggle diagnostics'))
-	map('', '<leader>tbd', function()
+	map('n', '<leader>tbd', function()
 		vim.diagnostic.enable(not vim.diagnostic.is_enabled({ bufnr = 0 }), { bufnr = 0 })
 	end, o('toggle buffer diagnostics'))
 end

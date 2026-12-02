@@ -1,22 +1,25 @@
+local map = require 'util'.map_keys_table
+
 -- snippets to create keymaps, for your convenience
-vim.keymap.set('n', '<leader>ri', function() require('rulebook').ignoreRule() end)
-vim.keymap.set('n', '<leader>rl', function() require('rulebook').lookupRule() end)
-vim.keymap.set('n', '<leader>ry', function() require('rulebook').yankDiagnosticCode() end)
-vim.keymap.set(
+map('n', '<leader>ri', function() require('rulebook').ignoreRule() end, { desc = '[i]gnore rule', })
+map('n', '<leader>rl', function() require('rulebook').lookupRule() end, { desc = '[l]ookup Rule', })
+map('n', '<leader>ry', function() require('rulebook').yankDiagnosticCode() end, { desc = '[y]ank Diagnostic Code', })
+map(
 	{ 'n', 'x' },
 	'<leader>rf',
-	function() require('rulebook').suppressFormatter() end
+	function() require('rulebook').suppressFormatter() end,
+	{ desc = 'Suppress [f]ormatter', }
 )
 
 vim.api.nvim_create_autocmd('FileType', {
 	pattern = { 'typescript', 'javascript' },
 	group = vim.api.nvim_create_augroup('rulebook.prettify-ts-error', { clear = true }),
 	callback = function(ctx)
-		vim.keymap.set(
+		map(
 			'n',
 			'<leader>rp',
 			function() require('rulebook').prettifyError() end,
-			{ buffer = ctx.buf }
+			{ buffer = ctx.buf, desc = '[p]rettify Error', }
 		)
 	end,
 })
