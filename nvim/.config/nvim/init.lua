@@ -308,7 +308,10 @@ o.smartcase      = true
 
 o.foldmethod     = 'indent'
 o.foldlevelstart = 10
-map('n', 'zM', function() o.foldlevel = (vim.v.count or 2) end)
+map('n', 'zM', function()
+	local count = vim.v.count
+	o.foldlevel = (count ~= 0 and count or 2)
+end)
 
 
 g.loaded_python3_provider    = false
@@ -354,7 +357,7 @@ map('n', '<BS>', '<C-^>', { desc = 'Last buffer' })
 map('n', '<C-w>,', function() vim.api.nvim_win_resize(0, -1, vim.fn.line('$') + vim.o.scrolloff) end,
 	{ desc = 'Size win to content+↲' })
 
-vim.keymap.set('n', '<C-w>p', function()
+vim.keymap.set('n', '<C-w><leader>p', function()
 	local start_line = vim.fn.line("'{") + 1
 	local end_line = vim.fn.line("'}")
 
