@@ -78,7 +78,7 @@ alias gdtc='git difftool --cached'
 
 rebase_str='git rebase --interactive --autostash --autosquash'
 alias grbi="$rebase_str"
-alias grbiamaster="$rebase_str origin/master"
+alias grbiamaster="$rebase_str origin/\$(git_main_branch)"
 alias grbiacurr="$rebase_str origin/\$(git_current_branch)"
 unset rebase_str
 

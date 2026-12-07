@@ -17,6 +17,7 @@ local formatter_fts = {
 	['javascript.jsx'] = { prettierd },
 	json = { prettierd },
 	jsonc = { prettierd },
+	json5 = { prettierd },
 	less = { prettierd },
 	markdown = { prettierd },
 	scss = { prettierd },

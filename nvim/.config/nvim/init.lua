@@ -218,7 +218,7 @@ vim.cmd([[
 vim.filetype.add {
 	extension = {
 		conf = 'confini',
-		var = 'dosini',
+		var = 'bash',
 		container = 'systemd',
 	},
 	filename = {
