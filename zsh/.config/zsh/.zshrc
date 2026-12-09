@@ -96,47 +96,47 @@ ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=#628262"
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
 plugins=(
+	azure
 	dnf
+	docker
+	dotnet
 	extract
+	# git clone https://github.com/zdharma-continuum/fast-syntax-highlighting.git ${ZSH_CUSTOM:-$XDG_DATA_HOME/oh-my-zsh/custom}/plugins/fast-syntax-highlighting
+	fast-syntax-highlighting
 	git
 	ng
 	npm
 	nvm
-	rvm
+	podman
+	rbenv
 	safe-paste
 	sudo
 	vi-mode
 	zbell
 	zsh-autosuggestions
-	# git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ${ZSH_CUSTOM:-$XDG_DATA_HOME/oh-my-zsh/custom}/plugins/zsh-syntax-highlighting
-	# zsh-syntax-highlighting
-	# git clone https://github.com/zdharma-continuum/fast-syntax-highlighting.git ${ZSH_CUSTOM:-$XDG_DATA_HOME/oh-my-zsh/custom}/plugins/fast-syntax-highlighting
-	fast-syntax-highlighting
-	docker
-	podman
-	azure
 )
 zbell_ignore=(
 	$EDITOR
 	$PAGER
-	nvim
-	vim
-	less
-	tail
+	agy
 	editrcs
-	tmux
-	irb
 	fg
-	nload
-	htop
-	timer
-	vimg
+	gc
 	gd
 	gdt
+	htop
+	irb
+	less
 	man
+	nload
+	nvim
 	sl
-	gc
-	agy
+	tail
+	timer
+	tmux
+	vim
+	vimg
+	vlc
 )
 if [[ -n $SSH_CONNECTION || -n $SSH_CLIENT || -e /proc/sys/fs/binfmt_misc/WSLInterop ]]; then
 	zbell_use_notify_send=false
@@ -147,10 +147,8 @@ else
 	zbell_use_paplay=true
 fi
 
-zstyle ':omz:plugins:nvm' lazy yes
+zstyle ':omz:plugins:nvm' lazy no
 zstyle ':omz:plugins:nvm' lazy-cmd vim nvim ng make
-zstyle ':omz:plugins:rvm' lazy no
-zstyle ':omz:plugins:rvm' lazy-cmd vim nvim ng make gem irb
 
 if [[ -e $ZSH/oh-my-zsh.sh ]]; then
 	source $ZSH/oh-my-zsh.sh
