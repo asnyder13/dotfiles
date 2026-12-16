@@ -111,6 +111,7 @@ plugins=(
 	rbenv
 	safe-paste
 	sudo
+	systemd
 	vi-mode
 	zbell
 	zsh-autosuggestions
