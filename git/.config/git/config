@@ -57,6 +57,7 @@
 
 [transfer]
 	fsckobjects = true
+	connectivityCheck = auto
 [fetch]
 	fsckobjects = true
 [receive]

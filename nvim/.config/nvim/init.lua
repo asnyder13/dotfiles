@@ -172,7 +172,7 @@ vim.pack.add {
 	gh 'suketa/nvim-dap-ruby',
 
 	-- misc
-	gh 'Sckab/rainbow-delimiters.nvim',
+	gh 'HiPhish/rainbow-delimiters.nvim',
 	gh 'b0o/schemastore.nvim',
 	gh 'bngarren/checkmate.nvim',
 }
