@@ -235,6 +235,12 @@ zinit wait"0a" lucid has"fzf" for \
 	OMZP::fzf \
 	pick"fzf-git.sh" junegunn/fzf-git.sh
 
+# Atuin shell history (loaded after OMZP::fzf so Atuin owns Ctrl-R, and before wait"0b" for completions/ZLE widgets)
+zinit wait"0a" lucid as"command" from"gh-r" bpick"atuin-*.tar.gz~*server*" mv"atuin*/atuin -> atuin" \
+	atclone"./atuin init zsh > init.zsh; ./atuin gen-completions --shell zsh > _atuin" \
+	atpull"%atclone" src"init.zsh" for \
+	atuinsh/atuin
+
 # Cached pnpm completions (regenerated on install / zinit update)
 zinit wait"0a" lucid has"pnpm" id-as"pnpm-completion" \
 	atclone"pnpm completion zsh > pnpm.zsh" atpull"%atclone" run-atpull pick"pnpm.zsh" \
